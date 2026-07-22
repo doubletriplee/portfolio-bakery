@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кондитерская «Сладкий угол» — торты на заказ в Москве</title>
+  <meta name="description" content="Кондитерская «Сладкий угол» — торты на заказ в Москве: свадебные, бенто, многоярусные, капкейки, макаруны и чизкейки. Натуральные ингредиенты, ручная роспись, доставка в день праздника.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/biz-kit.css">
+  <style>
+    /* ===== ТЕМА: тёплый рукотворный премиум — крем, карамель, ягода ===== */
+    :root {
+      --bk-accent: #b45309;
+      --bk-accent-2: #92400e;
+      --bk-accent-contrast: #ffffff;
+      --bk-bg: #fffdf9;
+      --bk-surface: #fdf3e7;
+      --bk-text: #3a2516;
+      --bk-muted: #8a6a52;
+      --bk-border: #f0e2cf;
+      --bk-radius: 26px;
+      --bk-radius-sm: 15px;
+      --bk-font: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-display: 'Playfair Display', 'Manrope', Georgia, 'Times New Roman', serif;
+      --bk-shadow: 0 32px 70px -32px rgba(146, 64, 14, 0.42);
+      --cream-soft: #fdeede;
+      --cream-line: #f3e3cd;
+      --caramel: #d97706;
+      --berry: #be123c;
+      --berry-soft: #fde2e8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--bk-font);
+      background: var(--bk-bg);
+      color: var(--bk-text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .container--narrow { max-width: 820px; }
+
+    /* Display-шрифт для всех заголовков — рукотворный «дорогой» характер */
+    h1, h2, h3, h4, h5 { font-family: var(--font-display); }
+    /* Курсивный Playfair для акцентного слова в hero — «рукописный» премиум-штрих */
+    .hero h1 .hl { font-style: italic; font-weight: 700; }
+
+    /* ===== Фото-плейсхолдер (градиент + иконка, видны до загрузки / вместо сломанного фото) ===== */
+    .ph { position: relative; overflow: hidden; background: var(--cream-soft); isolation: isolate; }
+    .ph--t1 { background: linear-gradient(150deg, #d97706, #92400e); }
+    .ph--t2 { background: linear-gradient(150deg, #f59e0b, #b45309); }
+    .ph--t3 { background: linear-gradient(150deg, #be123c, #881337); }
+    .ph--t4 { background: linear-gradient(150deg, #c2410c, #7c2d12); }
+    .ph--t5 { background: linear-gradient(150deg, #fb923c, #ea580c); }
+    .ph__icon {
+      position: absolute; inset: 0; margin: auto; width: 46px; height: 46px;
+      color: rgba(255,255,255,0.85); z-index: 0;
+    }
+    .ph img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block; z-index: 1;
+      transition: transform .5s ease;
+    }
+    .ph:hover img { transform: scale(1.05); }
+
+    /* ===== NAV — одна строка на десктопе ===== */
+    .site-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid var(--bk-border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: nowrap; gap: 14px; height: 68px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+    .brand__logo {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #b45309, #92400e);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; box-shadow: 0 8px 18px -8px rgba(146, 64, 14, 0.6);
+    }
+    .brand__logo svg { width: 22px; height: 22px; }
+    .brand__name { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+    .brand__name span { color: var(--bk-accent); }
+    .nav-links {
+      display: flex; align-items: center; gap: 22px;
+      flex-wrap: nowrap; white-space: nowrap; flex: 1 1 auto; justify-content: center; min-width: 0;
+    }
+    .nav-links a { font-size: 14px; font-weight: 600; color: var(--bk-text); transition: color .15s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--bk-accent); }
+    .nav-right { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
+    .nav-phone { font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--bk-text); }
+    .nav-phone a:hover { color: var(--bk-accent); }
+    .nav-cta {
+      background: var(--bk-accent); color: #fff; border: 0;
+      padding: 10px 18px; border-radius: 11px; font-weight: 600; font-size: 13.5px;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+      box-shadow: 0 8px 20px -8px var(--bk-accent);
+      transition: background .15s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--bk-accent-2); }
+    .nav-cta:active { transform: translateY(1px); }
+    .nav-burger { display: none; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(1100px 500px at 88% -10%, var(--cream-soft), transparent 60%),
+        linear-gradient(180deg, #fff8ef 0%, var(--bk-bg) 100%);
+      padding: 70px 0 88px;
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -120px; top: -60px;
+      width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(190,18,60,0.10), transparent 70%);
+      pointer-events: none;
+    }
+    /* Декоративные «крошки» и ягоды, рассыпанные по hero */
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+      background-image:
+        radial-gradient(circle at 12% 22%, rgba(190,18,60,0.5) 0 3px, transparent 4px),
+        radial-gradient(circle at 8% 64%, rgba(217,119,6,0.5) 0 2.5px, transparent 3.5px),
+        radial-gradient(circle at 22% 88%, rgba(146,64,14,0.4) 0 2px, transparent 3px),
+        radial-gradient(circle at 4% 40%, rgba(190,18,60,0.35) 0 2px, transparent 3px),
+        radial-gradient(circle at 18% 12%, rgba(217,119,6,0.4) 0 2px, transparent 3px);
+      background-repeat: no-repeat;
+    }
+    .hero-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 50px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cream-soft); color: var(--bk-accent-2);
+      border: 1px solid var(--cream-line);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; margin-bottom: 22px;
+    }
+    .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 4px rgba(22,163,74,0.15); }
+    .hero h1 {
+      font-size: clamp(34px, 5.2vw, 54px);
+      line-height: 1.06; letter-spacing: -0.035em; font-weight: 800;
+      margin: 0 0 18px;
+    }
+    .hero h1 .hl { color: var(--berry); }
+    .hero p.lead {
+      font-size: clamp(16px, 2.2vw, 19px); color: var(--bk-muted);
+      margin: 0 0 28px; max-width: 540px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-cta {
+      background: var(--bk-accent); color: #fff; border: 0;
+      padding: 16px 30px; border-radius: 14px; font-weight: 700; font-size: 16px;
+      cursor: pointer; font-family: inherit;
+      box-shadow: 0 14px 30px -12px var(--bk-accent);
+      transition: background .15s, transform .15s;
+    }
+    .hero-cta:hover { background: var(--bk-accent-2); }
+    .hero-cta:active { transform: translateY(1px); }
+    .hero-ghost {
+      background: #fff; color: var(--bk-text);
+      border: 1px solid var(--bk-border);
+      padding: 16px 24px; border-radius: 14px; font-weight: 600; font-size: 15px;
+      cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: border-color .15s, color .15s;
+    }
+    .hero-ghost:hover { border-color: var(--bk-accent); color: var(--bk-accent); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 38px; }
+    .hero-stat .num { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; color: var(--bk-text); }
+    .hero-stat .lbl { font-size: 13px; color: var(--bk-muted); margin-top: 2px; }
+
+    /* hero визуал: большое фото в рамке + плавающая карточка */
+    .hero-visual { position: relative; }
+    .hero-photo {
+      aspect-ratio: 4 / 5; border-radius: 30px; box-shadow: 0 50px 90px -34px rgba(146, 64, 14, 0.55);
+      border: 6px solid #fff;
+    }
+    .hero-photo .ph__icon { width: 70px; height: 70px; }
+    .hero-plate {
+      position: absolute; left: -26px; bottom: 28px;
+      background: #fff; border-radius: 18px; padding: 16px 20px;
+      box-shadow: 0 24px 50px -20px rgba(146,64,14,0.45);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-plate__mini {
+      width: 58px; height: 58px; border-radius: 14px; flex: 0 0 auto;
+      box-shadow: 0 8px 18px -8px rgba(146,64,14,0.4);
+    }
+    .hero-plate__txt b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--bk-text); }
+    .hero-plate__txt span { font-size: 12.5px; color: var(--bk-muted); }
+    .hero-badge-float {
+      position: absolute; right: -18px; top: 26px;
+      background: var(--berry); color: #fff; border-radius: 14px;
+      padding: 10px 16px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 16px 34px -14px rgba(190,18,60,0.6); white-space: nowrap;
+    }
+
+    /* ===== SECTION ===== */
+    .section { padding: 84px 0; position: relative; }
+    .section--soft { background: var(--bk-surface); }
+    /* Волнистый разделитель сверху мягких секций */
+    .section--soft::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 34' preserveAspectRatio='none'%3E%3Cpath fill='%23fffdf9' d='M0 34V12c80 14 160 14 240 4s160-22 240-14 160 26 240 24 160-22 240-20 160 18 240 8v20z'/%3E%3C/svg%3E");
+      background-size: 100% 100%; background-repeat: no-repeat; pointer-events: none;
+    }
+    .sec-head { max-width: 660px; margin-bottom: 40px; }
+    .sec-eyebrow {
+      display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--bk-accent); margin-bottom: 12px;
+    }
+    .section h2 {
+      font-size: clamp(27px, 3.8vw, 38px);
+      font-weight: 800; letter-spacing: -0.03em;
+      margin: 0 0 14px; line-height: 1.14;
+    }
+    .sec-sub { font-size: 16px; color: var(--bk-muted); margin: 0; }
+
+    /* trust strip */
+    .trust {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 18px; margin-top: 8px;
+    }
+    .trust__item { display: flex; align-items: center; gap: 13px; background: #fff; border: 1px solid var(--bk-border); border-radius: 16px; padding: 16px 18px; }
+    .trust__ico {
+      width: 46px; height: 46px; border-radius: 13px; flex: 0 0 auto;
+      background: var(--cream-soft); color: var(--bk-accent-2);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .trust__ico svg { width: 24px; height: 24px; }
+    .trust__txt b { display: block; font-size: 14.5px; font-weight: 700; }
+    .trust__txt span { font-size: 12.5px; color: var(--bk-muted); }
+
+    /* ===== Каталог (движок) — 2 крупные колонки ===== */
+    .bk-catalog { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .bk-card { border-radius: var(--bk-radius); border-color: var(--bk-border); position: relative; overflow: hidden; transition: transform .22s ease, box-shadow .22s ease, border-color .22s; }
+    .bk-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--caramel), var(--berry)); z-index: 3; }
+    .bk-card:hover { transform: translateY(-7px); box-shadow: var(--bk-shadow); border-color: transparent; }
+    .bk-card__media { aspect-ratio: 4 / 3; background: var(--cream-soft); font-size: 0; }
+    .bk-card__media .ph__icon { width: 44px; height: 44px; color: rgba(146,64,14,0.4); }
+    .bk-card__title { font-size: 17px; }
+    .bk-card__btn { background: var(--bk-accent); border-radius: 12px; }
+    .bk-card__btn:hover { background: var(--bk-accent-2); }
+
+    /* ===== Начинки — ГОРИЗОНТАЛЬНЫЕ карточки, фото слева, чередование ===== */
+    .fillings { display: flex; flex-direction: column; gap: 20px; }
+    .filling {
+      background: #fff; border: 1px solid var(--bk-border); border-radius: var(--bk-radius);
+      overflow: hidden; display: flex; flex-direction: row; align-items: stretch;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .filling:hover { transform: translateY(-6px); box-shadow: var(--bk-shadow); border-color: transparent; }
+    .filling:nth-child(even) { flex-direction: row-reverse; }
+    .filling__photo { flex: 0 0 170px; width: 170px; aspect-ratio: 1 / 1; }
+    .filling__photo .ph__icon { width: 40px; height: 40px; color: rgba(255,255,255,0.8); }
+    .filling__body { flex: 1 1 0; padding: 22px 26px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+    .filling__tag { font-size: 11.5px; font-weight: 700; color: var(--berry); text-transform: uppercase; letter-spacing: 0.05em; }
+    .filling h3 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .filling p { margin: 0; font-size: 14px; color: var(--bk-muted); line-height: 1.55; }
+    .filling__pair { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .filling__pair span { font-size: 11.5px; font-weight: 600; color: var(--bk-accent-2); background: var(--cream-soft); border: 1px solid var(--cream-line); padding: 4px 9px; border-radius: 999px; }
+
+    /* ===== Галерея (masonry через columns) ===== */
+    .gallery { column-count: 4; column-gap: 16px; }
+    .gtile {
+      break-inside: avoid; margin-bottom: 16px; border-radius: var(--bk-radius);
+      position: relative; display: block; overflow: hidden; box-shadow: 0 12px 30px -20px rgba(146,64,14,0.5);
+    }
+    .gtile--tall { aspect-ratio: 3 / 4; }
+    .gtile--wide { aspect-ratio: 5 / 4; }
+    .gtile--sq   { aspect-ratio: 1 / 1; }
+    .gtile .ph__icon { width: 42px; height: 42px; color: rgba(255,255,255,0.8); }
+    .gtile__cap {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+      padding: 18px 16px 14px; color: #fff;
+      background: linear-gradient(0deg, rgba(42,26,14,0.78), transparent);
+    }
+    .gtile__cap b { font-size: 14.5px; font-weight: 700; display: block; }
+    .gtile__cap span { font-size: 12px; opacity: 0.85; }
+
+    /* ===== КАК ЗАКАЗАТЬ ===== */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step {
+      background: #fff; border: 1px solid var(--bk-border); border-radius: var(--bk-radius);
+      padding: 28px 24px; position: relative;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .step:hover { transform: translateY(-4px); box-shadow: var(--bk-shadow); }
+    .step__num {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--bk-accent), var(--bk-accent-2));
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 17px; margin-bottom: 16px;
+      box-shadow: 0 8px 18px -8px var(--bk-accent);
+    }
+    .step__ico { width: 30px; height: 30px; color: var(--bk-accent); margin-bottom: 10px; }
+    .step h4 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+    .step p { margin: 0; font-size: 13.5px; color: var(--bk-muted); line-height: 1.55; }
+
+    /* ===== О НАС ===== */
+    .about-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 54px; align-items: center; }
+    .about-photo-wrap { position: relative; }
+    .about-photo { aspect-ratio: 5 / 6; border-radius: 28px; box-shadow: 0 44px 80px -32px rgba(146,64,14,0.5); border: 6px solid #fff; }
+    .about-photo .ph__icon { width: 64px; height: 64px; }
+    .about-stamp {
+      position: absolute; right: -20px; bottom: 28px;
+      background: #fff; border-radius: 18px; padding: 18px 22px; text-align: center;
+      box-shadow: 0 24px 50px -20px rgba(146,64,14,0.45);
+    }
+    .about-stamp__num { display: block; font-size: 30px; font-weight: 800; color: var(--berry); letter-spacing: -0.02em; line-height: 1.1; }
+    .about-stamp__lbl { font-size: 12px; color: var(--bk-muted); margin-top: 2px; }
+    .about-text .lead { font-size: 17px; color: var(--bk-text); margin: 0 0 14px; line-height: 1.55; }
+    .about-text p { font-size: 15px; color: var(--bk-muted); line-height: 1.65; margin: 0 0 16px; }
+    .about-principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0 8px; }
+    .about-princ { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--bk-border); border-radius: var(--bk-radius); padding: 16px; }
+    .about-princ svg { width: 26px; height: 26px; color: var(--bk-accent); flex: 0 0 auto; margin-top: 1px; }
+    .about-princ b { display: block; font-size: 14px; font-weight: 700; color: var(--bk-text); }
+    .about-princ span { font-size: 12.5px; color: var(--bk-muted); }
+    .about-cta { margin-top: 24px; }
+
+    /* ===== КОНДИТЕРЫ — 4 узкие колонки, фото 4:5 ===== */
+    .bakers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .baker { background: #fff; border: 1px solid var(--bk-border); border-radius: var(--bk-radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s, border-color .18s; }
+    .baker:hover { transform: translateY(-6px); box-shadow: var(--bk-shadow); border-color: transparent; }
+    .baker__photo { aspect-ratio: 4 / 5; }
+    .baker__photo .ph__icon { width: 44px; height: 44px; color: rgba(255,255,255,0.8); }
+    .baker h4 { margin: 0; padding: 18px 22px 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .baker__role { display: block; padding: 0 22px; font-size: 13px; color: var(--bk-accent); font-weight: 600; margin-top: 4px; }
+    .baker p { margin: 10px 0 0; padding: 0 22px 22px; font-size: 13.5px; color: var(--bk-muted); line-height: 1.55; }
+
+    /* ===== ОТЗЫВЫ ===== */
+    .reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .review { background: #fff; border: 1px solid var(--bk-border); border-radius: var(--bk-radius); padding: 26px; display: flex; flex-direction: column; margin: 0; }
+    .review__stars { color: #f59e0b; font-size: 15px; margin-bottom: 12px; display: flex; gap: 2px; }
+    .review__stars svg { width: 18px; height: 18px; }
+    .review blockquote { margin: 0 0 18px; font-size: 14.5px; line-height: 1.6; color: var(--bk-text); flex: 1; }
+    .review figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+    .rev-ava { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--berry-soft), var(--cream-soft)); color: var(--c, var(--berry)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex: 0 0 auto; }
+    .review figcaption b { display: block; font-size: 14px; font-weight: 700; color: var(--bk-text); }
+    .review figcaption span { font-size: 12px; color: var(--bk-muted); }
+
+    /* calc wrapper */
+    .bk-calc { border-radius: var(--bk-radius); border-color: var(--bk-border); }
+    .bk-btn--primary { background: var(--bk-accent); box-shadow: 0 8px 20px -8px var(--bk-accent); }
+    .bk-btn--primary:hover { background: var(--bk-accent-2); }
+    .bk-chip[data-on="true"] { background: var(--bk-accent); border-color: var(--bk-accent); }
+
+    /* schedule */
+    .sched-note { background: var(--bk-surface); border: 1px solid var(--bk-border); border-radius: var(--bk-radius); padding: 28px; }
+    .sched-note h3 { margin: 0 0 10px; font-size: 18px; font-weight: 700; }
+    .sched-note p { margin: 0 0 14px; font-size: 14px; color: var(--bk-muted); }
+    .sched-note ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+    .sched-note li { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+    .sched-note li svg { width: 20px; height: 20px; color: var(--bk-accent); flex: 0 0 auto; }
+
+    /* ===== КОНТАКТЫ ===== */
+    .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .contacts-info { display: grid; gap: 18px; }
+    .contact-card { background: #fff; border: 1px solid var(--bk-border); border-radius: var(--bk-radius); padding: 26px; display: grid; gap: 16px; }
+    .contact-row { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-row svg { width: 22px; height: 22px; color: var(--bk-accent); flex: 0 0 auto; margin-top: 1px; }
+    .contact-row span { display: block; font-size: 12px; color: var(--bk-muted); margin-bottom: 2px; }
+    .contact-row b, .contact-row a { font-size: 15px; font-weight: 600; color: var(--bk-text); }
+    .contact-row a:hover { color: var(--bk-accent); }
+    .messengers { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .msg { font-size: 14px; font-weight: 600; padding: 11px 18px; border-radius: 11px; border: 0; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; }
+    .msg--wa { background: #25d366; color: #fff; }
+    .msg--tg { background: #229ed9; color: #fff; }
+    .msg--vk { background: #0077ff; color: #fff; }
+    .contact-map {
+      aspect-ratio: 16 / 9; border-radius: var(--bk-radius); margin-top: 22px; position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(255,255,255,0.5), transparent 40%),
+        linear-gradient(135deg, #fdeede 0%, #f9e0c0 60%, #e9b97f 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      border: 1px solid var(--cream-line);
+    }
+    .contact-map::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(146,64,14,0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(146,64,14,0.10) 1px, transparent 1px);
+      background-size: 28px 28px; opacity: 0.7;
+    }
+    .contact-map__pin { position: relative; color: var(--berry); filter: drop-shadow(0 6px 10px rgba(146,64,14,0.3)); }
+    .contact-map__pin svg { width: 40px; height: 40px; }
+    .contact-map span { position: relative; font-weight: 700; font-size: 14px; color: var(--bk-text); margin-top: 8px; background: rgba(255,255,255,0.9); padding: 5px 14px; border-radius: 999px; }
+    .contact-form { background: #fff; border: 1px solid var(--bk-border); border-radius: var(--bk-radius); padding: 30px; }
+    .contact-form h3 { margin: 0 0 18px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .contact-form .hero-cta { width: 100%; }
+    .form-hint { font-size: 11.5px; color: var(--bk-muted); margin: 12px 0 0; text-align: center; }
+    .fb-success { background: #fff; border: 1px solid var(--bk-border); border-radius: var(--bk-radius); padding: 30px; text-align: center; }
+    .fb-success .bk-success__icon { width: 60px; height: 60px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 14px; }
+    .fb-success h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; }
+    .fb-success p { margin: 0; font-size: 14px; color: var(--bk-muted); line-height: 1.55; }
+
+    /* ===== ФИНАЛЬНЫЙ CTA ===== */
+    .final-cta {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #b45309 0%, #92400e 60%, #7c2d12 100%);
+      color: #fff; text-align: center; padding: 84px 0;
+    }
+    .final-cta::before, .final-cta::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,0.08); }
+    .final-cta::before { width: 340px; height: 340px; top: -160px; left: -80px; }
+    .final-cta::after { width: 260px; height: 260px; bottom: -150px; right: -60px; }
+    .final-cta__inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 0 20px; }
+    .final-cta .eyebrow { display:inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fdeede; margin-bottom: 14px; }
+    .final-cta h2 { font-size: clamp(27px, 4vw, 40px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 14px; }
+    .final-cta p { font-size: 17px; opacity: 0.92; margin: 0 0 28px; }
+    .final-cta__actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hero-cta--light { background: #fff; color: var(--bk-accent-2); box-shadow: 0 14px 30px -12px rgba(0,0,0,0.3); }
+    .hero-cta--light:hover { background: #fdeede; }
+    .hero-ghost--light { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.55); }
+    .hero-ghost--light:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+
+    /* ===== FOOTER ===== */
+    footer.site-footer { background: #2a1a0e; color: #e9d6c2; padding: 60px 0 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; }
+    .footer-brand .brand__name { color: #fff; }
+    .footer-brand .brand__name span { color: #f59e0b; }
+    .footer-tag { font-size: 14px; color: #b89a82; margin: 14px 0 0; max-width: 300px; }
+    .footer-col h5 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #fff; margin: 0 0 16px; font-weight: 700; }
+    .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .footer-col li { font-size: 14px; color: #e9d6c2; }
+    .footer-col li a:hover { color: #f59e0b; }
+    .footer-bottom { margin-top: 40px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: #9a7d67; }
+
+    /* ===== Адаптив ===== */
+    @media (max-width: 1024px) {
+      .nav-phone { display: none; }
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-plate { left: auto; right: 0; }
+      .hero-badge-float { right: 0; top: 0; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 4px; background: var(--bk-bg);
+        padding: 14px 20px 18px; border-bottom: 1px solid var(--bk-border);
+        box-shadow: 0 16px 30px -16px rgba(58,37,22,0.25); z-index: 50;
+      }
+      .nav-links--open { display: flex; }
+      .nav-links a { padding: 10px 4px; font-size: 15px; }
+      .nav-burger { display: inline-flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .about-principles { grid-template-columns: 1fr; }
+      .contacts-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .gallery { column-count: 2; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .bk-catalog { grid-template-columns: 1fr; }
+      .bakers { grid-template-columns: repeat(2, 1fr); }
+      .filling__photo { flex-basis: 130px; width: 130px; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 48px 0 60px; }
+      .section { padding: 56px 0; }
+      .hero-plate { position: static; margin-top: 18px; }
+      .hero-badge-float { position: static; display: inline-block; margin-bottom: 14px; }
+      .hero-stats { gap: 20px; }
+      .final-cta { padding: 60px 0; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-cta, .hero-ghost { width: 100%; justify-content: center; }
+      .final-cta__actions { flex-direction: column; }
+      .final-cta__actions .hero-cta--light, .final-cta__actions .hero-ghost--light { width: 100%; }
+      .gallery { column-count: 1; }
+      .steps { grid-template-columns: 1fr; }
+      .contact-form { padding: 22px; }
+      .about-stamp { right: 0; }
+      .nav-cta { padding: 9px 14px; font-size: 13px; }
+      .bakers { grid-template-columns: 1fr; }
+      .filling__photo { flex-basis: 104px; width: 104px; }
+      .filling__body { padding: 16px 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== SVG-спрайт (иконки + плейсхолдер) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ic-cake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 20h14v-7H5z"/><path d="M5 13c2 0 2-1.6 4-1.6S11 13 12 13s1-1.6 3-1.6S17 13 19 13"/><path d="M12 13V7"/><circle cx="12" cy="4.5" r="1.2"/>
+    </symbol>
+    <symbol id="ic-wheat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22V8"/><path d="M12 8c0-2 1.5-3 3-3-0.2 2-1.4 3-3 3z"/><path d="M12 8c0-2-1.5-3-3-3 .2 2 1.4 3 3 3z"/><path d="M12 13c0-2 1.5-3 3-3-.2 2-1.4 3-3 3z"/><path d="M12 13c0-2-1.5-3-3-3 .2 2 1.4 3 3 3z"/>
+    </symbol>
+    <symbol id="ic-brush" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.5 14.5 4 20l3 1 1-3"/><path d="M14 4l6 6-7 7-6-6z"/><path d="M14 4l3-3 3 3-3 3"/>
+    </symbol>
+    <symbol id="ic-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1.5" y="6" width="12" height="10" rx="1.5"/><path d="M13.5 9h4l3 3v4h-7z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>
+    </symbol>
+    <symbol id="ic-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>
+    </symbol>
+    <symbol id="ic-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 4S8 4 5 11c-2 5 1 8 1 8s3-9 14-15z"/><path d="M6 19C10 13 14 10 18 7"/>
+    </symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>
+    </symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l1 4v2a1 1 0 0 1-1 1A16 16 0 0 1 4 6a1 1 0 0 1 1-2z"/>
+    </symbol>
+    <symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 11.5a8 8 0 0 1-11.6 7.1L3 20l1.4-5A8 8 0 1 1 20 11.5z"/>
+    </symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+    <symbol id="ic-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>
+    </symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.9 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+    <symbol id="ic-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="8" width="18" height="5" rx="1"/><path d="M4 13v7h16v-7M12 8v12"/><path d="M12 8S10 3 8 4s1 4 4 4zM12 8s2-5 4-4-1 4-4 4z"/>
+    </symbol>
+    <symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>
+    </symbol>
+    <symbol id="ic-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v18M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0L5 7zm14 0-2.5 6a3 3 0 0 0 5 0L19 7zM7 21h10"/>
+    </symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>
+    </symbol>
+  </svg>
+
+  <!-- ===== NAV ===== -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand__logo"><svg><use href="#ic-cake"/></svg></div>
+        <div>
+          <div class="brand__name">Сладкий<span>угол</span></div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalog">Торты</a>
+        <a href="#fillings">Начинки</a>
+        <a href="#how">Заказ</a>
+        <a href="#about">О нас</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-right">
+        <div class="nav-phone"><a href="tel:+74957782015">+7 (495) 778-20-15</a></div>
+        <button class="nav-cta" data-bk-book>Заказать торт</button>
+        <button class="nav-burger nav-cta" aria-label="Меню" onclick="document.querySelector('.nav-links').classList.toggle('nav-links--open')">Меню</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge"><span class="dot"></span> Семейная кондитерская с 2015 года</span>
+        <h1>Торты на заказ<br>для ваших <span class="hl">праздников</span></h1>
+        <p class="lead">Натуральные ингредиенты, ручная роспись и свежесть дня каждого торта. Доставка по городу и подарочная упаковка — чтобы праздник запомнился надолго.</p>
+        <div class="hero-actions">
+          <button class="hero-cta" data-bk-book>Заказать торт</button>
+          <a href="#calc" class="hero-ghost">Собрать торт в калькуляторе</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">5000+</div><div class="lbl">тортов испечено</div></div>
+          <div class="hero-stat"><div class="num">30</div><div class="lbl">начинок на выбор</div></div>
+          <div class="hero-stat"><div class="num">4.9 ★</div><div class="lbl">средняя оценка</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span class="hero-badge-float">Ручная работа</span>
+        <div class="ph ph--t1 hero-photo">
+          <svg class="ph__icon"><use href="#ic-cake"/></svg>
+          <img loading="eager" src="public/hero-bakery.png" alt="Авторский праздничный торт с ягодами и цветочным декором">
+        </div>
+        <div class="hero-plate">
+          <div class="ph ph--t3 hero-plate__mini">
+            <svg class="ph__icon" style="width:26px;height:26px"><use href="#ic-cake"/></svg>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1464349095431-e9a21285fe5d?auto=format&fit=crop&w=200&q=80" alt="Ягодный торт с клубникой и малиной" onerror="this.remove()">
+          </div>
+          <div class="hero-plate__txt"><b>от 2500 ₽/кг</b><span>подарок при первом заказе</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUST ===== -->
+  <section class="section" style="padding-top:56px;padding-bottom:0;">
+    <div class="container">
+      <div class="trust">
+        <div class="trust__item"><div class="trust__ico"><svg><use href="#ic-leaf"/></svg></div><div class="trust__txt"><b>Натуральные продукты</b><span>без маргарина и заменителей</span></div></div>
+        <div class="trust__item"><div class="trust__ico"><svg><use href="#ic-brush"/></svg></div><div class="trust__txt"><b>Ручная роспись</b><span>авторский дизайн</span></div></div>
+        <div class="trust__item"><div class="trust__ico"><svg><use href="#ic-truck"/></svg></div><div class="trust__txt"><b>Доставка по городу</b><span>в день праздника</span></div></div>
+        <div class="trust__item"><div class="trust__ico"><svg><use href="#ic-card"/></svg></div><div class="trust__txt"><b>Оплата онлайн</b><span>через SweetPay</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КАТАЛОГ ===== -->
+  <section id="catalog" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Каталог</span>
+        <h2>Торты и выпечка на заказ</h2>
+        <p class="sec-sub">Классические и авторские торты, капкейки, макаруны и чизкейки. Любой десерт можно оформить под ваш праздник.</p>
+      </div>
+      <div data-bk-catalog></div>
+    </div>
+  </section>
+
+  <!-- ===== НАЧИНКИ ===== -->
+  <section id="fillings" class="section section--soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Начинки</span>
+        <h2>Премиум-ассортимент начинок</h2>
+        <p class="sec-sub">Бисквит, крем и прослойка подбираются под вкус. Любую начинку можно комбинировать в многоярусном торте.</p>
+      </div>
+      <div class="fillings">
+        <article class="filling">
+          <div class="ph ph--t4 filling__photo"><svg class="ph__icon"><use href="#ic-cake"/></svg><img loading="lazy" src="https://images.unsplash.com/photo-1557925923-bd1a9a4847eb?auto=format&fit=crop&w=600&q=80" alt="Шоколадный торт с малиной" onerror="this.remove()"></div>
+          <div class="filling__body"><div class="filling__tag">Хит продаж</div><h3>Шоколад-малина</h3><p>Шоколадный бисквит, мусс на тёмном бельгийском шоколаде и прослойка из свежей малины. Идеальный баланс терпкого и сладкого.</p><div class="filling__pair"><span>тёмный шоколад</span><span>малина</span></div></div>
+        </article>
+        <article class="filling">
+          <div class="ph ph--t5 filling__photo"><svg class="ph__icon"><use href="#ic-cake"/></svg><img loading="lazy" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80" alt="Ванильный торт с маракуйей" onerror="this.remove()"></div>
+          <div class="filling__body"><div class="filling__tag">Лето</div><h3>Ваниль-маракуйя</h3><p>Воздушный ванильный бисквит с коньячным сиропом и экзотическим курдом из маракуйи. Свежий тропический вкус.</p><div class="filling__pair"><span>ваниль Бурбон</span><span>маракуйя</span></div></div>
+        </article>
+        <article class="filling">
+          <div class="ph ph--t2 filling__photo"><svg class="ph__icon"><use href="#ic-cake"/></svg><img loading="lazy" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Фисташковый торт с карамелью" onerror="this.remove()"></div>
+          <div class="filling__body"><div class="filling__tag">Премиум</div><h3>Фисташка</h3><p>Фисташковый бисквит с настоящей сицилийской фисташкой, крем-чиз и карамельная прослойка. Благородный ореховый вкус.</p><div class="filling__pair"><span>фисташка</span><span>карамель</span></div></div>
+        </article>
+        <article class="filling">
+          <div class="ph ph--t1 filling__photo"><svg class="ph__icon"><use href="#ic-cake"/></svg><img loading="lazy" src="https://images.unsplash.com/photo-1607478900766-efe13248b125?auto=format&fit=crop&w=600&q=80" alt="Торт Сникерс с карамелью и арахисом" onerror="this.remove()"></div>
+          <div class="filling__body"><div class="filling__tag">Любимец детей</div><h3>Сникерс</h3><p>Шоколадный бисквит, солёная карамель, арахис и нежный крем на сгущённом молоке. Как любимая конфета, но в виде торта.</p><div class="filling__pair"><span>солёная карамель</span><span>арахис</span></div></div>
+        </article>
+        <article class="filling">
+          <div class="ph ph--t3 filling__photo"><svg class="ph__icon"><use href="#ic-cake"/></svg><img loading="lazy" src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=600&q=80" alt="Торт тирамису с маскарпоне" onerror="this.remove()"></div>
+          <div class="filling__body"><div class="filling__tag">Кофейный</div><h3>Тирамису</h3><p>Пропитанный эспрессо бисквит савоярди, воздушный маскарпоне и какао. Десерт с настоящим итальянским характером.</p><div class="filling__pair"><span>маскарпоне</span><span>эспрессо</span></div></div>
+        </article>
+        <article class="filling">
+          <div class="ph ph--t4 filling__photo"><svg class="ph__icon"><use href="#ic-cake"/></svg><img loading="lazy" src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=600&q=80" alt="Йогуртовый торт с сезонными ягодами" onerror="this.remove()"></div>
+          <div class="filling__body"><div class="filling__tag">Лёгкий</div><h3>Йогурт-ягоды</h3><p>Лёгкий йогуртовый мусс с сезонными ягодами — клубника, черника, малина. Нежный и не слишком сладкий, идеален для лета.</p><div class="filling__pair"><span>йогурт</span><span>сезонные ягоды</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ГАЛЕРЕЯ ===== -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Галерея работ</span>
+        <h2>Наши торты и десерты</h2>
+        <p class="sec-sub">Каждый торт — ручная работа. Подборка наших заказов: от бенто-тортов до свадебных многоярусных композиций.</p>
+      </div>
+      <div class="gallery">
+        <figure class="ph ph--t1 gtile gtile--tall">
+          <svg class="ph__icon"><use href="#ic-cake"/></svg>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Свадебный многоярусный торт с мастикой" onerror="this.remove()">
+          <figcaption class="gtile__cap"><b>Свадебный 3-ярусный</b><span>мастика, ручная флористика</span></figcaption>
+        </figure>
+        <figure class="ph ph--t2 gtile gtile--sq">
+          <svg class="ph__icon"><use href="#ic-cake"/></svg>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" alt="Капкейки с кремовыми шапочками" onerror="this.remove()">
+          <figcaption class="gtile__cap"><b>Капкейки</b><span>12 вкусов</span></figcaption>
+        </figure>
+        <figure class="ph ph--t3 gtile gtile--wide">
+          <svg class="ph__icon"><use href="#ic-cake"/></svg>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1551024601-bc785d244d97?auto=format&fit=crop&w=700&q=80" alt="Набор французских макарунов" onerror="this.remove()">
+          <figcaption class="gtile__cap"><b>Макаруны</b><span>ассорти из 8 вкусов</span></figcaption>
+        </figure>
+        <figure class="ph ph--t4 gtile gtile--tall">
+          <svg class="ph__icon"><use href="#ic-cake"/></svg>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=700&q=80" alt="Чизкейк с творожным кремом" onerror="this.remove()">
+          <figcaption class="gtile__cap"><b>Чизкейк</b><span>нежная текстура</span></figcaption>
+        </figure>
+        <figure class="ph ph--t5 gtile gtile--sq">
+          <svg class="ph__icon"><use href="#ic-cake"/></svg>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1607478900766-efe13248b125?auto=format&fit=crop&w=600&q=80" alt="Торт Красный бархат" onerror="this.remove()">
+          <figcaption class="gtile__cap"><b>Красный бархат</b><span>крем-чиз</span></figcaption>
+        </figure>
+        <figure class="ph ph--t1 gtile gtile--wide">
+          <svg class="ph__icon"><use href="#ic-cake"/></svg>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1464349095431-e9a21285fe5d?auto=format&fit=crop&w=700&q=80" alt="Ягодный торт со свежей клубникой" onerror="this.remove()">
+          <figcaption class="gtile__cap"><b>Ягодный торт</b><span>сезонные ягоды</span></figcaption>
+        </figure>
+        <figure class="ph ph--t3 gtile gtile--sq">
+          <svg class="ph__icon"><use href="#ic-cake"/></svg>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=600&q=80" alt="Бенто-торт с авторской надписью" onerror="this.remove()">
+          <figcaption class="gtile__cap"><b>Бенто-торт</b><span>мини-формат</span></figcaption>
+        </figure>
+        <figure class="ph ph--t2 gtile gtile--tall">
+          <svg class="ph__icon"><use href="#ic-cake"/></svg>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80" alt="Праздничный торт с декором" onerror="this.remove()">
+          <figcaption class="gtile__cap"><b>Праздничный</b><span>авторский декор</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КАК ЗАКАЗАТЬ ===== -->
+  <section id="how" class="section section--soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Как заказать</span>
+        <h2>Четыре простых шага</h2>
+        <p class="sec-sub">Заказывайте торт онлайн за пару минут — мы берём на себя всё остальное, от проработки дизайна до доставки.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">1</div>
+          <svg class="step__ico"><use href="#ic-cake"/></svg>
+          <h4>Выбрать начинку</h4>
+          <p>Выберите начинку из 30 вариантов или попросите рекомендацию кондитера под ваш вкус.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <svg class="step__ico"><use href="#ic-scale"/></svg>
+          <h4>Указать вес и дизайн</h4>
+          <p>Расскажите о поводе и пожеланиях по оформлению. Подберём вес, ярусы и декор.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <svg class="step__ico"><use href="#ic-calendar"/></svg>
+          <h4>Согласовать дату</h4>
+          <p>Закрепляем дату и время готовности. Заказы принимаем минимум за 2 дня до праздника.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">4</div>
+          <svg class="step__ico"><use href="#ic-truck"/></svg>
+          <h4>Доставка</h4>
+          <p>Самовывоз из кондитерской или доставка по городу в день праздника, в тёплом боксе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== КАЛЬКУЛЯТОР ===== -->
+  <section id="calc" class="section">
+    <div class="container container--narrow">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Калькулятор</span>
+        <h2>Соберите торт под бюджет</h2>
+        <p class="sec-sub">Отметьте нужные опции — мы рассчитаем стоимость и свяжемся для уточнения деталей.</p>
+      </div>
+      <div data-bk-calc></div>
+    </div>
+  </section>
+
+  <!-- ===== О НАС ===== -->
+  <section id="about" class="section section--soft">
+    <div class="container about-grid">
+      <div class="about-photo-wrap">
+        <div class="ph ph--t4 about-photo"><svg class="ph__icon"><use href="#ic-cake"/></svg><img loading="lazy" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80" alt="Кондитер за работой в мастерской" onerror="this.remove()"></div>
+        <div class="about-stamp">
+          <div class="about-stamp__num">9 лет</div>
+          <div class="about-stamp__lbl">радуем праздники<br>с 2015 года</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="sec-eyebrow">О кондитерской</span>
+        <h2>Мастерская, где торт становится подарком</h2>
+        <p class="lead">«Сладкий угол» — семейная кондитерская в центре города. Мы делаем торты только на заказ, из натуральных продуктов, без полуфабрикатов и заморозки.</p>
+        <p>Каждый торт собирается вручную в день выдачи. Мы храним рецептурную точность и работаем с проверенными поставщиками сливочного масла, фермерских сливок и бельгийского шоколада.</p>
+        <div class="about-principles">
+          <div class="about-princ"><svg><use href="#ic-leaf"/></svg><div><b>Натурально</b><span>без маргарина и заменителей</span></div></div>
+          <div class="about-princ"><svg><use href="#ic-brush"/></svg><div><b>Ручная работа</b><span>авторский декор каждому</span></div></div>
+          <div class="about-princ"><svg><use href="#ic-heart"/></svg><div><b>С любовью</b><span>к каждому заказу</span></div></div>
+        </div>
+        <div class="about-cta"><button class="hero-cta" data-bk-book>Заказать торт</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КОНДИТЕРЫ ===== -->
+  <section id="bakers" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Мастера</span>
+        <h2>Наша команда кондитеров</h2>
+        <p class="sec-sub">Каждый торт ведёт один мастер — от проработки эскиза до сборки и упаковки. Знакомьтесь с нашей командой.</p>
+      </div>
+      <div class="bakers">
+        <article class="baker">
+          <div class="ph ph--t1 baker__photo"><svg class="ph__icon"><use href="#ic-cake"/></svg><img loading="lazy" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=600&q=80" alt="Кондитер Анна Воронова" onerror="this.remove()"></div>
+          <h4>Анна Воронова</h4><span class="baker__role">Шеф-кондитер</span><p>12 лет в кондитерском деле. Отвечает за начинку и рецептуру. Автор фирменного шоколадно-малинового торта.</p>
+        </article>
+        <article class="baker">
+          <div class="ph ph--t2 baker__photo"><svg class="ph__icon"><use href="#ic-cake"/></svg><img loading="lazy" src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?auto=format&fit=crop&w=600&q=80" alt="Кондитер Мария Соколова" onerror="this.remove()"></div>
+          <h4>Мария Соколова</h4><span class="baker__role">Декоратор</span><p>Мастер мастики и ручной флористики. Превращает торт в живой букет. Ведёт свадебные и многоярусные заказы.</p>
+        </article>
+        <article class="baker">
+          <div class="ph ph--t3 baker__photo"><svg class="ph__icon"><use href="#ic-cake"/></svg><img loading="lazy" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" alt="Кондитер Ольга Лебедева" onerror="this.remove()"></div>
+          <h4>Ольга Лебедева</h4><span class="baker__role">Кондитер-технолог</span><p>Отвечает за выпечку бисквитов и стабильность качества. Её бисквиты получаются одинаково воздушными уже 9 лет.</p>
+        </article>
+        <article class="baker">
+          <div class="ph ph--t4 baker__photo"><svg class="ph__icon"><use href="#ic-cake"/></svg><img loading="lazy" src="https://images.unsplash.com/photo-1583394293214-28a5b42f79c3?auto=format&fit=crop&w=600&q=80" alt="Кондитер Дмитрий Орлов" onerror="this.remove()"></div>
+          <h4>Дмитрий Орлов</h4><span class="baker__role">Кондитер мини-форматов</span><p>Капкейки, макаруны и бенто-торты. Доведёт до идеала даже самую мелкую деталь мини-десерта.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ОТЗЫВЫ ===== -->
+  <section id="reviews" class="section section--soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Отзывы</span>
+        <h2>Что говорят клиенты</h2>
+        <p class="sec-sub">Более 5000 заказов и сотни тёплых отзывов. Вот лишь некоторые из них.</p>
+      </div>
+      <div class="reviews">
+        <figure class="review">
+          <div class="review__stars"><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg></div>
+          <blockquote>Заказывали свадебный торт на 60 гостей — получился настоящим украшением торжества. Внутри нежный мусс, снаружи живые цветы из мастики. Гости до сих пор вспоминают!</blockquote>
+          <figcaption><div class="rev-ava" style="--c:#e8857a">Е</div><div><b>Екатерина</b><span>Свадьба, июнь</span></div></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review__stars"><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg></div>
+          <blockquote>Торт «Сникерс» на день рождения сына — это было то, что нужно. Арахис, карамель, шоколад. Доставили прямо к началу праздника в тёплом боксе, всё целое.</blockquote>
+          <figcaption><div class="rev-ava" style="--c:#c98a4b">А</div><div><b>Андрей</b><span>День рождения</span></div></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review__stars"><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg></div>
+          <blockquote>Капкейки и макаруны на корпоратив — 80 штук, всё идеально. Яркие, аккуратные, невероятно вкусные. Команда попросила контакты кондитерской на будущее.</blockquote>
+          <figcaption><div class="rev-ava" style="--c:#8a7ec8">И</div><div><b>Ирина</b><span>Корпоратив</span></div></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review__stars"><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg></div>
+          <blockquote>Фисташковый торт превзошёл ожидания. Чувствуется настоящая фисташка, не ароматизатор. Спасибо мастерам за внимание к деталям и за то, что помогли с дизайном.</blockquote>
+          <figcaption><div class="rev-ava" style="--c:#7aa97e">М</div><div><b>Марина</b><span>Юбилей</span></div></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review__stars"><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg></div>
+          <blockquote>Бенто-торт мужу на годовщину — милый, вкусный, с трогательной надписью. Идеальный формат для небольшого повода. Буду заказывать ещё.</blockquote>
+          <figcaption><div class="rev-ava" style="--c:#d8a14a">О</div><div><b>Ольга</b><span>Годовщина</span></div></figcaption>
+        </figure>
+        <figure class="review">
+          <div class="review__stars"><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg></div>
+          <blockquote>Йогуртовый торт с ягодами на летний праздник — лёгкий, нежный, не приторный. Идеально для жары. Оформление безупречное, доставка вовремя.</blockquote>
+          <figcaption><div class="rev-ava" style="--c:#b86a8a">С</div><div><b>Светлана</b><span>Летний праздник</span></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== РАСПИСАНИЕ ===== -->
+  <section id="schedule" class="section">
+    <div class="container container--narrow">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Режим работы</span>
+        <h2>Когда мы открыты</h2>
+        <p class="sec-sub">Заказы принимаем каждый день. Выдача и самовывоз — по графику ниже.</p>
+      </div>
+      <div data-bk-schedule></div>
+      <p class="sched-note"><svg style="width:18px;height:18px"><use href="#ic-clock"/></svg> Заказы на торт принимаем минимум за 2 дня до праздника. В сезон праздников рекомендуем бронировать заранее.</p>
+    </div>
+  </section>
+
+  <!-- ===== КОНТАКТЫ ===== -->
+  <section id="contacts" class="section section--soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Контакты</span>
+        <h2>Закажите торт или задайте вопрос</h2>
+        <p class="sec-sub">Оставьте заявку — перезвоним в течение часа в рабочее время и поможем выбрать начинку и дизайн.</p>
+      </div>
+      <div class="contacts-grid">
+        <div class="contacts-info">
+          <div class="contact-card">
+            <div class="contact-row"><svg><use href="#ic-phone"/></svg><div><span>Телефон</span><a href="tel:+74957782015">+7 (495) 778-20-15</a></div></div>
+            <div class="contact-row"><svg><use href="#ic-pin"/></svg><div><span>Адрес</span><b>ул. Пекарская, 12, Москва</b></div></div>
+            <div class="contact-row"><svg><use href="#ic-clock"/></svg><div><span>Режим</span><b>Пн–Сб 9:00–20:00, Вс 10:00–16:00</b></div></div>
+          </div>
+          <div class="messengers">
+            <a href="https://wa.me/74957782015" class="msg msg--wa">WhatsApp</a>
+            <a href="https://t.me/sladkiyugol" class="msg msg--tg">Telegram</a>
+            <a href="https://vk.com/sladkiyugol" class="msg msg--vk">ВКонтакте</a>
+          </div>
+          <div class="contact-map">
+            <svg class="contact-map__pin"><use href="#ic-pin"/></svg>
+            <span>ул. Пекарская, 12 — 5 минут от метро</span>
+          </div>
+        </div>
+        <form class="contact-form" id="feedbackForm" novalidate>
+          <h3>Оставить заявку</h3>
+          <div class="bk-field"><label>Ваше имя</label><input class="bk-input" name="name" placeholder="Иван" required></div>
+          <div class="bk-field"><label>Телефон</label><input class="bk-input" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></div>
+          <div class="bk-field"><label>Повод и пожелания</label><textarea class="bk-input" name="msg" rows="3" placeholder="Например: торт на день рождения, 3 кг, шоколад-малина, доставка 15 августа"></textarea></div>
+          <button type="submit" class="hero-cta" style="width:100%">Отправить заявку</button>
+          <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        </form>
+      </div>
+      <div id="fbSuccess" class="fb-success" hidden>
+        <div class="bk-success__icon">✓</div>
+        <h3>Заявка принята</h3>
+        <p>Спасибо за заявку. Мы перезвоним в течение часа в рабочее время, чтобы уточнить начинку, вес и дату.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ФИНАЛЬНЫЙ CTA ===== -->
+  <section class="final-cta">
+    <div class="container final-cta__inner">
+      <div>
+        <h2>Подарите близким праздник</h2>
+        <p>Закажите торт ручной работы — натуральные ингредиенты, авторский декор и доставка в день праздника.</p>
+      </div>
+      <div class="final-cta__actions">
+        <button class="hero-cta hero-cta--light" data-bk-book>Заказать торт</button>
+        <a href="tel:+74957782015" class="hero-ghost hero-ghost--light">+7 (495) 778-20-15</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand__logo"><svg><use href="#ic-cake"/></svg></div>
+        <div>
+          <div class="brand__name">Сладкий<span>угол</span></div>
+          <p class="footer-tag">Торты на заказ с 2015 года</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Каталог</h5>
+        <a href="#catalog">Торты</a><a href="#fillings">Начинки</a><a href="#calc">Калькулятор</a><a href="#gallery">Галерея</a>
+      </div>
+      <div class="footer-col">
+        <h5>Информация</h5>
+        <a href="#how">Как заказать</a><a href="#about">О нас</a><a href="#bakers">Мастера</a><a href="#reviews">Отзывы</a>
+      </div>
+      <div class="footer-col">
+        <h5>Контакты</h5>
+        <a href="tel:+74957782015">+7 (495) 778-20-15</a><a href="#contacts">ул. Пекарская, 12</a><a href="#schedule">Режим работы</a><a href="#contacts">Оставить заявку</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Кондитерская «Сладкий угол»</span>
+      <span>Торты ручной работы из натуральных ингредиентов</span>
+    </div>
+  </footer>
+
+  <!-- ===== КОНФИГ ДВИЖКА ===== -->
+  <script>
+    window.BIZ_CONFIG = {
+      currency: "₽",
+      services: [
+        { id: "cake_skazka", title: "Торт «Сказка»", price: 2500, duration: "от 2 дней", durationMin: 30 },
+        { id: "cake_choco", title: "Торт «Шоколадный»", price: 2700, duration: "от 2 дней", durationMin: 30 },
+        { id: "cake_velvet", title: "Торт «Красный бархат»", price: 2900, duration: "от 2 дней", durationMin: 30 },
+        { id: "cupcakes", title: "Капкейки", price: 350, duration: "от 1 дня", durationMin: 30 },
+        { id: "macarons", title: "Макаруны", price: 120, duration: "от 1 дня", durationMin: 30 },
+        { id: "cheesecake", title: "Чизкейк", price: 2100, duration: "от 2 дней", durationMin: 30 }
+      ],
+      catalog: [
+        { id: "cake_skazka", title: "Торт «Сказка»", desc: "Воздушный бисквит с кремом и свежими ягодами. Классика для любого праздника.", price: 2500, unit: "кг", emoji: "🎂" },
+        { id: "cake_choco", title: "Торт «Шоколадный»", desc: "Тёмный шоколад, мусс и вишнёвая прослойка. Для настоящих сладкоежек.", price: 2700, unit: "кг", emoji: "🍫" },
+        { id: "cake_velvet", title: "Торт «Красный бархат»", desc: "Бархатистый бисквит с нежным крем-чизом. Роскошный цвет и вкус.", price: 2900, unit: "кг", emoji: "❤️" },
+        { id: "cupcakes", title: "Капкейки", desc: "Мини-тортики с кремовыми шапочками. 12 вкусов на выбор, идеальны для вечеринки.", price: 350, unit: "шт", emoji: "🧁" },
+        { id: "macarons", title: "Макаруны", desc: "Французские миндальные пирожные с разными начинками. Подарочный набор.", price: 120, unit: "шт", emoji: "🟡" },
+        { id: "cheesecake", title: "Чизкейк", desc: "Нежный творожный чизкейк на песочной основе. Тает во рту.", price: 2100, unit: "шт", emoji: "🍮" }
+      ],
+      calculator: {
+        title: "Соберите торт",
+        note: "Отметьте опции — итоговая сумма обновится автоматически. Окончательную стоимость подтвердит кондитер.",
+        items: [
+          { id: "c_weight", label: "Вес торта, кг (базово 1 кг)", price: 2500, unit: "за кг", qty: 1, min: 1, max: 10 },
+          { id: "c_tiers", label: "Дополнительный ярус", price: 1200, unit: "за ярус", qty: 0, min: 0, max: 3 },
+          { id: "c_text", label: "Авторская надпись на торте", price: 300, unit: "", qty: 0, min: 0, max: 1 },
+          { id: "c_premium", label: "Премиум-начинка (фисташка, маракуйя)", price: 600, unit: "за кг", qty: 0, min: 0, max: 1 },
+          { id: "c_delivery", label: "Доставка по городу", price: 400, unit: "", qty: 0, min: 0, max: 1 },
+          { id: "c_gift", label: "Подарочная упаковка", price: 350, unit: "", qty: 0, min: 0, max: 1 }
+        ]
+      },
+      schedule: {
+        mon: { from: "09:00", to: "20:00" },
+        tue: { from: "09:00", to: "20:00" },
+        wed: { from: "09:00", to: "20:00" },
+        thu: { from: "09:00", to: "20:00" },
+        fri: { from: "09:00", to: "20:00" },
+        sat: { from: "09:00", to: "20:00" },
+        sun: { from: "10:00", to: "16:00" }
+      },
+      pay: { currency: "₽", gateway: "SweetPay" }
+    };
+  </script>
+  <script src="assets/biz-kit.js"></script>
+  <script>
+    // ===== Форма обратной связи =====
+    (function () {
+      var form = document.getElementById("feedbackForm");
+      if (!form) return;
+      var success = document.getElementById("fbSuccess");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = form.querySelector("[name=name]");
+        var phone = form.querySelector("[name=phone]");
+        if (!name.value.trim() || !phone.value.trim()) {
+          var t = document.createElement("div");
+          t.className = "bk-toast";
+          t.textContent = "Заполните имя и телефон";
+          t.setAttribute("data-on", "true");
+          document.body.appendChild(t);
+          setTimeout(function () { t.remove(); }, 2500);
+          return;
+        }
+        form.style.display = "none";
+        if (success) { success.hidden = false; success.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      });
+    })();
+  </script>
+</body>
+</html>
